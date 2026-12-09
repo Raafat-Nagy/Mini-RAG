@@ -1,0 +1,129 @@
+# One compose file. Services that are not needed by default sit behind a
+# profile, so starting and stopping them is always the same command shape:
+#
+#   db, adminer        always
+#   llama-embeddings   --profile llama    (local embeddings backend)
+#   qdrant             --profile qdrant   (optional vector store backend)
+#
+# `make compose-up` starts the default pair, `make compose-up-all` starts
+# everything, and `make compose-down` stops everything.
+name: mini-rag
+
+services:
+  db:
+    # Same PostgreSQL 18, with the pgvector extension preinstalled.
+    image: pgvector/pgvector:pg18
+    container_name: mini-rag-db
+    restart: unless-stopped
+    shm_size: 128mb
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-myapp}
+
+    ports:
+      - target: 5432
+        published: 5432
+        host_ip: 127.0.0.1
+
+    volumes:
+      - type: volume
+        source: postgres_data
+        target: /var/lib/postgresql
+
+    networks:
+      - backend_net
+
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:5
+    container_name: mini-rag-adminer
+    restart: unless-stopped
+
+    ports:
+      - target: 8080
+        published: 8080
+        host_ip: 127.0.0.1
+
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+
+    networks:
+      - backend_net
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+  llama-embeddings:
+    # Router mode: models are loaded on demand by the name in the request body.
+    # The weights are downloaded from Hugging Face on the first start and kept
+    # in LLAMA_CACHE, so later starts reuse them.
+    image: ghcr.io/ggml-org/llama.cpp:server
+    container_name: mini-rag-llama-embeddings
+    restart: unless-stopped
+    profiles: ["llama"]
+
+    command: ['--models-preset', '/preset.ini', '--host', '0.0.0.0', '--port', '8001']
+
+    environment:
+      LLAMA_CACHE: /models
+
+    ports:
+      - target: 8001
+        published: 8001
+        host_ip: 127.0.0.1
+
+    volumes:
+      - type: bind
+        source: ./llama-preset.ini
+        target: /preset.ini
+        read_only: true
+      - type: bind
+        source: ${LLAMA_MODELS_DIR:-./models}
+        target: /models
+
+    networks:
+      - backend_net
+
+  qdrant:
+    # Optional backend. Set VECTOR_STORE_BACKEND=qdrant,
+    # QDRANT_URL=http://127.0.0.1:6333 and the same QDRANT_API_KEY in .env.
+    # Pinned to a stable patch release instead of `latest`, so an upstream
+    # release cannot change the server under the client between runs. It is the
+    # 1.20 line the app's qdrant-client belongs to.
+    image: qdrant/qdrant:v1.20.3
+    container_name: mini-rag-qdrant
+    restart: unless-stopped
+    profiles: ["qdrant"]
+
+    environment:
+      # Server-side token. Leave QDRANT_API_KEY empty to run unsecured, which
+      # is acceptable only because the port is bound to localhost below.
+      # Generate one with: openssl rand -hex 32
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-}
+
+    ports:
+      - target: 6333
+        published: 6333
+        host_ip: 127.0.0.1
+
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+    networks:
+      - backend_net
+
+volumes:
+  postgres_data:
+  qdrant_data:
+
+networks:
+  backend_net:
+    driver: bridge
