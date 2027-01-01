@@ -3,22 +3,18 @@
 .env.*
 !.env.example
 
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-.pytest_cache/
-
-# Local document storage
-uploads/
-
-# Local model weights (GGUF), repo root only
+# Local model weights (GGUF)
 /models/
 *.gguf
+
+# Local design mockups
+/design/
+
+# Notebooks
+.ipynb_checkpoints/
 
 # Editors / OS
 .vscode/
 .idea/
 .DS_Store
+.claude/settings.local.json

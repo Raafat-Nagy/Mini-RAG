@@ -1,0 +1,28 @@
+NR-500 Router User Manual
+
+What is in the box
+The package contains the NR-500 router, a 12 volt 2 ampere power adapter, one Ethernet cable of 1.5 metres and a quick start card. If anything is missing, contact the shop where the device was collected.
+
+Hardware overview
+The router has four gigabit LAN ports, one WAN port and one USB 3.0 port for sharing a disk or a printer. It supports Wi-Fi 6 on both the 2.4 GHz and 5 GHz bands and handles up to 64 devices at the same time. The operating temperature is between 0 and 40 degrees Celsius.
+
+Placement
+Put the router in the open, about one metre above the floor and near the centre of the home. Thick walls, mirrors and microwave ovens weaken the signal. Never cover the ventilation slots, because the device shuts itself down when it overheats.
+
+First installation
+Connect the WAN port to the wall socket, plug in the adapter and wait until the power light turns solid white, which takes about two minutes. Join the network printed on the label, open the setup page and choose an administrator password. The wizard then downloads the latest firmware.
+
+Factory reset
+A reset erases all settings, including the network name and the administrator password. With the router switched on, press the recessed button on the back with a paper clip for ten seconds until the power light blinks amber. The router restarts with the values printed on its label.
+
+Guest network
+A guest network gives visitors internet access without letting them reach your own computers and disks. Turn it on in the Wireless menu, set an expiry time between one hour and thirty days, and share the QR code that the page shows.
+
+Parental controls
+Create a profile for each child and add their devices. For every profile you can block categories of sites, set a bedtime after which the connection stops, and view a weekly report. The rules apply on Wi-Fi and on cable.
+
+Firmware updates
+Updates are installed automatically between 3:00 and 5:00 in the morning. To install one by hand, download the file from the support site and upload it in the System menu. Do not switch off the router during an update, because that can damage it permanently.
+
+Warranty
+The hardware is guaranteed for two years from the date of delivery. The warranty does not cover damage caused by liquids, lightning or opening the case.

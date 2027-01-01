@@ -6,19 +6,19 @@ database-help: ## Show Database commands
 	@printf "\n"
 
 db-upgrade: ## Apply database migrations
-	uv run alembic upgrade head
+	$(UV_RUN) alembic upgrade head
 
 db-downgrade: ## Roll back the latest migration
-	uv run alembic downgrade -1
+	$(UV_RUN) alembic downgrade -1
 
 db-revision: ## Create a new migration (usage: make db-revision name="message")
-	uv run alembic revision --autogenerate -m "$(name)"
+	$(UV_RUN) alembic revision --autogenerate -m "$(name)"
 
 db-current: ## Show current database revision
-	uv run alembic current
+	$(UV_RUN) alembic current
 
 db-history: ## Show migration history
-	uv run alembic history
+	$(UV_RUN) alembic history
 
 db-check: ## Check for missing model migrations
-	uv run alembic check
+	$(UV_RUN) alembic check

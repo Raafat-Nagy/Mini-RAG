@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ubuntu-sans";
+
+@theme {
+  --font-sans: "Ubuntu Sans Variable", "Noto Sans Arabic", sans-serif;
+  --ease-glide: cubic-bezier(0.3, 0, 0.1, 1);
+  --color-ink: #16302b;
+  --color-muted: #4f6963;
+  --color-desk: #e4ebe9;
+  --color-pale: #f3f7f6;
+  --color-mint: #d3e8df;
+  --color-soft: #d9e8e3;
+  --color-line: #c5d1cd;
+  --color-edge: #6f857f;
+  --color-action: #1d5b4c;
+  --color-action-dark: #154539;
+  --color-forest: #174a3e;
+  --color-danger: #a3322a;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+  }
+}
+
+/* The logo opens and closes the sidebar: its lines turn into an arrow that points there. */
+@layer components {
+  .sidebar-mark path {
+    stroke-dasharray: 14 20;
+    transform-origin: 8px 15px;
+    transition: 350ms var(--ease-glide);
+    transition-property: transform, stroke-dasharray, stroke-dashoffset;
+  }
+  .sidebar-mark:is(:hover, :focus-visible) {
+    path:not(:nth-child(2)) {
+      stroke-dasharray: 7 20;
+    }
+    path:first-child {
+      transform: translate(0) rotate(-45deg) translate(0, 5.5px);
+    }
+    path:last-child {
+      transform: translate(0) rotate(45deg) translate(0, -5.5px);
+    }
+    /* The same steps in the same order, so one arrow also turns smoothly into the other. */
+    &[aria-expanded="false"] path:first-child {
+      stroke-dashoffset: -7;
+      transform: translate(14px) rotate(45deg) translate(-14px, 5.5px);
+    }
+    &[aria-expanded="false"] path:last-child {
+      stroke-dashoffset: -1;
+      transform: translate(14px) rotate(-45deg) translate(-8px, -5.5px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar-mark path {
+      transition: none;
+    }
+  }
+}

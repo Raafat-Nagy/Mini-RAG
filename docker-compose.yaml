@@ -1,12 +1,12 @@
 # One compose file. Services that are not needed by default sit behind a
 # profile, so starting and stopping them is always the same command shape:
 #
-#   db, adminer        always
+#   db, redis, adminer always
 #   llama-embeddings   --profile llama    (local embeddings backend)
 #   qdrant             --profile qdrant   (optional vector store backend)
 #
-# `make compose-up` starts the default pair, `make compose-up-all` starts
-# everything, and `make compose-down` stops everything.
+# `make database-up` starts the default services, `make compose-up-all` starts
+# everything, and `make compose-down-all` stops everything.
 name: mini-rag
 
 services:
@@ -40,6 +40,24 @@ services:
       interval: 20s
       timeout: 5s
       retries: 5
+
+  redis:
+    # Broker of the background jobs. Their state lives in PostgreSQL.
+    image: redis:7-alpine
+    container_name: mini-rag-redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes']
+
+    ports:
+      - target: 6379
+        published: 6379
+        host_ip: 127.0.0.1
+
+    volumes:
+      - redis_data:/data
+
+    networks:
+      - backend_net
 
   adminer:
     image: adminer:5
@@ -94,7 +112,7 @@ services:
 
   qdrant:
     # Optional backend. Set VECTOR_STORE_BACKEND=qdrant,
-    # QDRANT_URL=http://127.0.0.1:6333 and the same QDRANT_API_KEY in .env.
+    # QDRANT_URL=http://127.0.0.1:6333 and the same QDRANT_API_KEY in backend/.env.
     # Pinned to a stable patch release instead of `latest`, so an upstream
     # release cannot change the server under the client between runs. It is the
     # 1.20 line the app's qdrant-client belongs to.
@@ -122,6 +140,7 @@ services:
 
 volumes:
   postgres_data:
+  redis_data:
   qdrant_data:
 
 networks:

@@ -1,0 +1,25 @@
+Service Level Agreement for Business Customers
+
+Availability
+Nour Telecom guarantees that business lines are available 99.9 percent of each calendar month, which allows roughly 43 minutes of downtime. Planned maintenance does not count as downtime when it is announced five days in advance and takes place between 1:00 and 5:00.
+
+Incident priorities
+Priority 1 means that the whole service is down. An engineer responds within 15 minutes and the target for restoring it is four hours. Priority 2 means that the service is seriously degraded; the response time is one hour and the target is eight hours. Priority 3 covers questions and minor faults, which are answered by the end of the next business day.
+
+Service credits
+If availability falls below the guarantee, the customer receives a credit of 10 percent of the monthly fee. Below 99 percent the credit is 25 percent, and below 95 percent it is the entire fee. Credits must be claimed within 45 days and are deducted from the following invoice; they are never paid in cash.
+
+Escalation
+An incident that misses its target is passed to the network operations manager, Karim Halim, and after two more hours to the chief technology officer. The customer receives an update every thirty minutes until the service is restored.
+
+Security
+Customer traffic is protected against denial of service attacks of up to 40 gigabits per second at no extra charge. The company tests its systems for vulnerabilities twice a year and shares a summary of the results on request. A breach that affects customer data is reported within 72 hours.
+
+Backup connection
+Customers on the Enterprise plan receive a 4G backup line that takes over within 30 seconds when the fibre fails. The backup speed is limited to 50 megabits per second and its traffic is free for the first five days of an outage.
+
+Reporting
+A report with availability, response times and open incidents is sent by the fifth day of every month. A review meeting is held every quarter with the account manager.
+
+Termination
+Either side may end the agreement with 60 days of written notice. The customer may leave immediately when availability is below 95 percent in two consecutive months.
